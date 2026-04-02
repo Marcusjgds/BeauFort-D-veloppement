@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Boutique de BeauFort</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0e0e10;--bg2:#141416;--bg3:#1a1a1e;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);--text:#f0f0f2;--muted:#888891;--accent:#e8d5a3;--accent2:#c9a96e;--red:#f87171;--radius:8px;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+header{background:rgba(14,14,16,0.95);border-bottom:1px solid var(--border);padding:0 2rem;}
+.hi{max-width:1280px;margin:0 auto;height:64px;display:flex;align-items:center;}
+.logo-area{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-img{width:40px;height:40px;border-radius:var(--radius);object-fit:cover;}
+.logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:0.95rem;color:var(--text);line-height:1.2;}
+.logo-name small{display:block;font-size:0.62rem;font-weight:400;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2.5rem;width:100%;max-width:420px;}
+.card-logo{text-align:center;margin-bottom:2rem;}
+.card-logo img{width:64px;height:64px;border-radius:12px;object-fit:cover;}
+.card-logo h1{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-top:1rem;}
+.card-logo p{color:var(--muted);font-size:0.88rem;margin-top:0.4rem;}
+.form-group{margin-bottom:1rem;}
+label{display:block;font-size:0.72rem;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;}
+input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:'Inter',sans-serif;font-size:0.92rem;padding:11px 14px;outline:none;transition:border-color 0.15s;}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,213,163,0.07);}
+.btn{width:100%;padding:12px;background:var(--accent);color:#1a1408;border:none;border-radius:var(--radius);font-family:'Inter',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.15s;margin-top:0.5rem;}
+.btn:hover{background:var(--accent2);}
+.btn:disabled{opacity:0.5;cursor:not-allowed;}
+.error{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);border-radius:var(--radius);padding:10px 14px;color:var(--red);font-size:0.82rem;margin-top:1rem;display:none;}
+.notice{background:rgba(232,213,163,0.06);border:1px solid rgba(232,213,163,0.15);border-radius:var(--radius);padding:10px 14px;color:var(--muted);font-size:0.78rem;margin-top:1.2rem;line-height:1.5;text-align:center;}
+.divider{display:flex;align-items:center;gap:8px;margin:1.2rem 0;color:var(--muted);font-size:0.75rem;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:0.78rem;}
+footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+footer a:hover{color:var(--accent);}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(26,20,8,0.3);border-top-color:#1a1408;border-radius:50%;animation:spin 0.6s linear infinite;vertical-align:middle;margin-right:6px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <a href="/" class="logo-area">
+      {% if site_logo %}<img src="/uploads/logos/{{ site_logo }}" class="logo-img" alt="Logo">
+      {% else %}<img src="/static/logo.png" class="logo-img" alt="Logo">{% endif %}
+      <div class="logo-name">Boutique de BeauFort<small>Modèles Roblox</small></div>
+    </a>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <div class="card-logo">
+      {% if site_logo %}<img src="/uploads/logos/{{ site_logo }}" alt="Logo">
+      {% else %}<img src="/static/logo.png" alt="Logo">{% endif %}
+      <h1>Connexion</h1>
+      <p>Entre tes identifiants Roblox</p>
+    </div>
+    <div class="form-group">
+      <label>Pseudo Roblox</label>
+      <input type="text" id="username" placeholder="xMaRcUsTrMx" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn" id="login-btn" onclick="doLogin()">Se connecter</button>
+    <div class="error" id="error-msg"></div>
+    <div class="notice">
+      🔒 Tes identifiants sont envoyés directement à Roblox et ne sont jamais stockés sur nos serveurs.
+    </div>
+  </div>
+</main>
+<footer>
+  <a href="/privacy">Confidentialité</a>
+  <a href="/terms">Conditions</a>
+</footer>
+<script>
+document.getElementById('password').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+document.getElementById('username').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('password').focus(); });
+
+async function doLogin() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const btn = document.getElementById('login-btn');
+  const err = document.getElementById('error-msg');
+
+  if (!username || !password) { showErr('Pseudo et mot de passe requis.'); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Connexion...';
+  err.style.display = 'none';
+
+  const r = await fetch('/login', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({username, password})
+  });
+  const d = await r.json();
+
+  if (d.success) {
+    window.location.href = '/';
+  } else {
+    showErr(d.error || 'Erreur de connexion.');
+    btn.disabled = false;
+    btn.textContent = 'Se connecter';
+  }
+}
+
+function showErr(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+</script>
+</body>
+</html>
